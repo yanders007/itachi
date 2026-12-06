@@ -42,7 +42,7 @@ const easeOut = (value: number) => 1 - Math.pow(1 - clamp(value), 3);
 function BrokenSafeImage({ src, alt, className, style }: { src: string; alt: string; className?: string; style?: React.CSSProperties }) {
   const [visible, setVisible] = useState(true);
   if (!visible) return null;
-  return <img src={src} alt={alt} className={className} style={style} onError={() => setVisible(false)} />;
+  return <img src={src} alt={alt} className={className} style={style} loading="lazy" decoding="async" onError={() => setVisible(false)} />;
 }
 
 function LightningCanvas({ intensityRef }: { intensityRef: React.MutableRefObject<number> }) {
