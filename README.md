@@ -29,11 +29,13 @@ Voir `.env.example` :
 
 ## Assets
 
-Les visuels des chapitres sont référencés sous `/manus-storage/...` (stockage
-de la plateforme Manus). Hors de cette plateforme, les images absentes sont
-masquées proprement par le composant `BrokenSafeImage` (fallback sans casse).
-Pour un hébergement autonome, déposer les fichiers dans `client/public/` et
-adapter les chemins dans `client/src/pages/Home.tsx`.
+Le code ne dépend d'aucune plateforme : Vite + React standard, aucun plugin
+propriétaire. Les visuels des chapitres sont encore référencés sous
+`/manus-storage/...` (ancien stockage Manus) ; hors de cette plateforme,
+`BrokenSafeImage` bascule sur le visuel local `client/public/assets/fallback.svg`.
+Pour rapatrier les vrais visuels : déposer les 17 fichiers dans
+`client/public/assets/` et adapter les chemins dans `client/src/pages/Home.tsx`
+(remplacer `/manus-storage/` par `/assets/`).
 
 ## Structure
 
