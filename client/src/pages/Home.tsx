@@ -39,10 +39,24 @@ const CHAPTERS = [
 const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 const easeOut = (value: number) => 1 - Math.pow(1 - clamp(value), 3);
 
+const FALLBACK_IMAGE = "/assets/fallback.svg";
+
 function BrokenSafeImage({ src, alt, className, style }: { src: string; alt: string; className?: string; style?: React.CSSProperties }) {
-  const [visible, setVisible] = useState(true);
-  if (!visible) return null;
-  return <img src={src} alt={alt} className={className} style={style} loading="lazy" decoding="async" onError={() => setVisible(false)} />;
+  // Hors plateforme Manus, les visuels /manus-storage/... sont absents :
+  // on bascule alors sur un visuel local plutôt que de laisser un vide.
+  const [stage, setStage] = useState(0);
+  if (stage === 2) return null;
+  return (
+    <img
+      src={stage === 0 ? src : FALLBACK_IMAGE}
+      alt={alt}
+      className={className}
+      style={style}
+      loading="lazy"
+      decoding="async"
+      onError={() => setStage((current) => Math.min(current + 1, 2))}
+    />
+  );
 }
 
 function LightningCanvas({ intensityRef }: { intensityRef: React.MutableRefObject<number> }) {
@@ -130,10 +144,20 @@ function LightningCanvas({ intensityRef }: { intensityRef: React.MutableRefObjec
 
     resize();
     window.addEventListener("resize", resize, { passive: true });
+    // Pause quand l'onglet est caché : aucun dessin inutile en arrière-plan.
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        cancelAnimationFrame(frame);
+      } else {
+        frame = requestAnimationFrame(render);
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
     frame = requestAnimationFrame(render);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
     };
   }, [intensityRef]);
 
