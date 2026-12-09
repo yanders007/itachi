@@ -3,19 +3,19 @@ import { useEffect, useRef, useState } from "react";
 // Design philosophy: Japanese ink-noir fused with cinematic title-sequence design. Real photographic/anime references carry each chapter; code-generated lightning supplies the supernatural continuity.
 
 const VIDEO_URL = "https://videos.pexels.com/video-files/1093662/1093662-hd_1920_1080_30fps.mp4";
-const HERO_IMAGE = "/manus-storage/crow-moon_cb01c165.jpg";
-const MARK = "/manus-storage/crow-moon_cb01c165.jpg";
-const REAL_OPENING_GIF = "/manus-storage/itachi-rain_eb7665c3.gif";
-const REAL_EYE_GIF = "/manus-storage/itachi-sharingan_ec52a1ec.gif";
-const REAL_EYES_NORMAL_GIF = "/manus-storage/itachi-eyes-normal-rain_cd15b3f7.gif";
-const REAL_MANGEKYO_GIF = "/manus-storage/itachi-mangekyo_a573a0f5.gif";
-const REAL_BLOOD_GIF = "/manus-storage/itachi-blood-tears_679cfd41.gif";
-const REAL_SUSANOO_GIF = "/manus-storage/itachi-susanoo_00aa280b.gif";
-const REAL_MOON_GIF = "/manus-storage/itachi-moon-silhouette_31c4658e.gif";
+const HERO_IMAGE = "/assets/crow-moon_cb01c165.jpg";
+const MARK = "/assets/crow-moon_cb01c165.jpg";
+const REAL_OPENING_GIF = "/assets/itachi-rain_eb7665c3.gif";
+const REAL_EYE_GIF = "/assets/itachi-sharingan_ec52a1ec.gif";
+const REAL_EYES_NORMAL_GIF = "/assets/itachi-eyes-normal-rain_cd15b3f7.gif";
+const REAL_MANGEKYO_GIF = "/assets/itachi-mangekyo_a573a0f5.gif";
+const REAL_BLOOD_GIF = "/assets/itachi-blood-tears_679cfd41.gif";
+const REAL_SUSANOO_GIF = "/assets/itachi-susanoo_00aa280b.gif";
+const REAL_MOON_GIF = "/assets/itachi-moon-silhouette_31c4658e.gif";
 
 const STORY_CHAPTERS = [
   { number: "01", title: "THE BACK", accent: "OF A LEGEND", cue: "Before the world saw his eyes, it saw the shape of his silence.", quote: "People live their lives bound by what they accept as correct and true.", media: REAL_OPENING_GIF, kind: "opening" },
-  { number: "02", title: "RAIN", accent: "AND CROWS", cue: "Every step through the rain carried a name he could never say aloud.", quote: "Those who turn their hands against their comrades are sure to die a terrible death.", media: "/manus-storage/itachi-crow_234a7c8e.gif", kind: "crow" },
+  { number: "02", title: "RAIN", accent: "AND CROWS", cue: "Every step through the rain carried a name he could never say aloud.", quote: "Those who turn their hands against their comrades are sure to die a terrible death.", media: "/assets/itachi-crow_234a7c8e.gif", kind: "crow" },
   { number: "03", title: "THE EYES", accent: "REMEMBER", cue: "The close-up begins in stillness. The truth is already there.", quote: "It is foolish to fear what we have yet to see and know.", media: REAL_EYES_NORMAL_GIF, kind: "eye" },
   { number: "04", title: "THREE", accent: "TOMOE", cue: "One turn. Then another. The world becomes a pattern of choices.", quote: "Knowledge and awareness are vague, and perhaps better called illusions.", media: REAL_EYE_GIF, kind: "tomoe" },
   { number: "05", title: "THE MANGEKYŌ", accent: "OPENS", cue: "Power is not a gift here. It is the price of looking too long.", quote: "You don't become Hokage to be acknowledged by everyone.", media: REAL_MANGEKYO_GIF, kind: "mangekyo" },
@@ -25,15 +25,15 @@ const STORY_CHAPTERS = [
 ];
 
 const CHAPTERS = [
-  { number: "01", title: "THE QUIET BEFORE", cue: "A village keeps its breath.", image: "/manus-storage/crow-moon_cb01c165.jpg", tone: "moon" },
-  { number: "02", title: "A NAME IN RAIN", cue: "The clan never vanishes. It echoes.", image: "/manus-storage/night-street_5b44bdb0.jpg", tone: "street" },
-  { number: "03", title: "THE FIRST FEATHER", cue: "No witness. No applause. Only the sky.", image: "/manus-storage/character-full_3475dee0.jpg", tone: "feather" },
-  { number: "04", title: "TWO HALVES", cue: "The hands know the cost before the mind does.", image: "/manus-storage/shrine-rain_6a0eec59.jpg", tone: "rain" },
-  { number: "05", title: "THE SIGN", cue: "The storm answers a language older than fear.", image: "/manus-storage/character-sign_848ff8cd.jpg", tone: "sign" },
-  { number: "06", title: "MOON BEHIND THE EYE", cue: "A world can be broken by a glance.", image: "/manus-storage/character-close_1d48bae9.jpg", tone: "eye" },
-  { number: "07", title: "FIRE IN THE PINES", cue: "Lightning shows what the dark hides.", image: "/manus-storage/lightning-forest_8f835373.jpg", tone: "storm" },
-  { number: "08", title: "THE CROWS RISE", cue: "The sky carries what the earth cannot.", image: "/manus-storage/red-lightning_a4cb3541.png", tone: "red" },
-  { number: "09", title: "LAST LIGHT", cue: "He leaves the door open for someone else.", image: "/manus-storage/shrine-gate_0d1868a1.jpg", tone: "gate" },
+  { number: "01", title: "THE QUIET BEFORE", cue: "A village keeps its breath.", image: "/assets/crow-moon_cb01c165.jpg", tone: "moon" },
+  { number: "02", title: "A NAME IN RAIN", cue: "The clan never vanishes. It echoes.", image: "/assets/night-street_5b44bdb0.jpg", tone: "street" },
+  { number: "03", title: "THE FIRST FEATHER", cue: "No witness. No applause. Only the sky.", image: "/assets/character-full_3475dee0.jpg", tone: "feather" },
+  { number: "04", title: "TWO HALVES", cue: "The hands know the cost before the mind does.", image: "/assets/shrine-rain_6a0eec59.jpg", tone: "rain" },
+  { number: "05", title: "THE SIGN", cue: "The storm answers a language older than fear.", image: "/assets/character-sign_848ff8cd.jpg", tone: "sign" },
+  { number: "06", title: "MOON BEHIND THE EYE", cue: "A world can be broken by a glance.", image: "/assets/character-close_1d48bae9.jpg", tone: "eye" },
+  { number: "07", title: "FIRE IN THE PINES", cue: "Lightning shows what the dark hides.", image: "/assets/lightning-forest_8f835373.jpg", tone: "storm" },
+  { number: "08", title: "THE CROWS RISE", cue: "The sky carries what the earth cannot.", image: "/assets/red-lightning_a4cb3541.png", tone: "red" },
+  { number: "09", title: "LAST LIGHT", cue: "He leaves the door open for someone else.", image: "/assets/shrine-gate_0d1868a1.jpg", tone: "gate" },
 ];
 
 const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value));
@@ -42,7 +42,7 @@ const easeOut = (value: number) => 1 - Math.pow(1 - clamp(value), 3);
 const FALLBACK_IMAGE = "/assets/fallback.svg";
 
 function BrokenSafeImage({ src, alt, className, style }: { src: string; alt: string; className?: string; style?: React.CSSProperties }) {
-  // Hors plateforme Manus, les visuels /manus-storage/... sont absents :
+  // Hors plateforme Manus, les visuels /assets/... sont absents :
   // on bascule alors sur un visuel local plutôt que de laisser un vide.
   const [stage, setStage] = useState(0);
   if (stage === 2) return null;
